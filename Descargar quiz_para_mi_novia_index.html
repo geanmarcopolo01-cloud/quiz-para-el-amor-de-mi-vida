@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Juego de Amor</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fff8e1;
+            padding: 20px;
+            max-width: 600px;
+            margin: auto;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #ff9800;
+        }
+        .question {
+            display: none;
+            margin-bottom: 20px;
+        }
+        .question.active {
+            display: block;
+        }
+        input[type="text"] {
+            padding: 8px;
+            width: 100%;
+            margin-top: 5px;
+            margin-bottom: 10px;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #ff9800;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .final-message {
+            display: none;
+            font-size: 1.2em;
+            text-align: center;
+            color: #388e3c;
+        }
+        .final-image {
+            display: none;
+            text-align: center;
+            margin-top: 20px;
+        }
+        .final-image img {
+            max-width: 100%;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h2>Juego de Amor 💛</h2>
+    <div id="quiz-container">
+        <!-- Las preguntas se insertarán aquí con JS -->
+    </div>
+    <div class="final-message" id="finalMessage">
+        Lo supiste todo, yo sabía que lo lograrías, Te amo con todo mi corazón amor, te lo juro que me muero de ganas por verte y que esta distancia se termine de una vez por todas, nunca en la vida te haré daño, siempre te haré la mujer más feliz de este mundo, así como tú lo haces conmigo, eres mi tesoro más preciado 💛
+    </div>
+    <div class="final-image" id="finalImage">
+        <img src="https://i.ibb.co/Z1LBt2qC/final.jpg" alt="Final sorpresa">
+    </div>
+    <script>
+        const questions = [
+            { text: "¿Cuál es el color que nos representa?", answer: "amarillo" },
+            { text: "Si fuéramos dos personajes de una película de Disney, ¿quién serías tú y quién sería yo? (Escribe los nombres seguidos, primero tú y luego yo, sin espacios ni comas. Ej: NalaSimba)", answer: "rapunzelflynn" },
+            { text: "¿En qué fecha fue nuestro primer beso? (Formato: día-mes-año. Ejemplo: 14-05-2023)", answer: "23-12-2024" },
+            { text: "¿Cuál fue el primer día que recibimos un regalo físico del uno al otro? (Formato: dd-mm-aaaa)", answer: "14-02-2025" },
+            { text: "¿Cuál es la bebida que ambos tomaríamos si estuviéramos de vacaciones en la playa?", answer: "mojito" },
+            { text: "¿Qué objeto simbólico llevamos y nos une incluso cuando estamos a la distancia? (Recuerda escribir “un” o “una” según corresponda)", answer: "una manilla" },
+            { text: "¿Cuándo fue nuestra primera cita oficial? (Formato: dd-mm-aaaa)", answer: "08-12-2024" },
+            { text: "¿Cuál es el apodo que me puso un integrante de tu familia y que todavía recordamos con risa? (Escríbelo todo junto)", answer: "elbobazodelasproteinas" },
+            { text: "¿Cuándo fue la primera vez que nos dijimos Te amo? (Formato: dd-mm-aaaa)", answer: "12-01-2025" },
+            { text: "¿Me amas tan inmensamente como yo te amo? (respuesta que se resume en 2 letras)", answer: "si" }
+        ];
+
+        const container = document.getElementById("quiz-container");
+
+        questions.forEach((q, index) => {
+            const div = document.createElement("div");
+            div.className = "question";
+            if (index === 0) div.classList.add("active");
+            div.innerHTML = `
+                <label>${q.text}</label><br>
+                <input type="text" id="q${index}" autocomplete="off">
+                <button onclick="checkAnswer(${index})">Siguiente</button>
+            `;
+            container.appendChild(div);
+        });
+
+        function checkAnswer(index) {
+            const input = document.getElementById(`q${index}`);
+            if (input.value.trim().toLowerCase() === questions[index].answer.toLowerCase()) {
+                document.querySelectorAll('.question')[index].classList.remove("active");
+                if (index + 1 < questions.length) {
+                    document.querySelectorAll('.question')[index + 1].classList.add("active");
+                } else {
+                    document.getElementById("finalMessage").style.display = "block";
+                    document.getElementById("finalImage").style.display = "block";
+                }
+            } else {
+                alert("¡Uy! Esa no es la respuesta correcta. Intenta de nuevo mi amor 💛");
+            }
+        }
+    </script>
+</body>
+</html>
